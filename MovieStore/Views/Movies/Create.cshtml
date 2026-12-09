@@ -1,0 +1,82 @@
+@model MovieStore.Models.Movie
+
+@{
+    ViewData["Title"] = "Create a movie";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/movie-details.css" asp-append-version="true" />
+}
+
+<div class="movie-page">
+    <div class="container">
+        <h2 class="movie-title">Add a movie</h2>
+
+        <div class="row">
+            <div class="col-md-7">
+                <div class="form-section">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="form-message"></div>
+
+                        <div class="form-group">
+                            <label asp-for="Title" class="control-label"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Genre" class="control-label"></label>
+                            <input asp-for="Genre" class="form-control" />
+                            <span asp-validation-for="Genre" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Price" class="control-label"></label>
+                            <input asp-for="Price" class="form-control" type="number" min="0" max="1000" step="0.01" />
+                            <span asp-validation-for="Price" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ReleaseYear" class="control-label"></label>
+                            <input asp-for="ReleaseYear" class="form-control" type="number" min="1888" max="2040" />
+                            <span asp-validation-for="ReleaseYear" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Director" class="control-label"></label>
+                            <input asp-for="Director" class="form-control" />
+                            <span asp-validation-for="Director" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Rating" class="control-label"></label>
+                            <input asp-for="Rating" class="form-control" />
+                            <span asp-validation-for="Rating" class="form-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="PosterUrl" class="control-label"></label>
+                            <input asp-for="PosterUrl" class="form-control" />
+                            <span asp-validation-for="PosterUrl" class="form-message"></span>
+                        </div>
+
+                        <div class="movie-actions" style="margin-top:24px;">
+                            <input type="submit" value="Create" class="btn btn-accent" style="flex:2;" />
+                            <a asp-action="Index" class="btn btn-cinetore" style="flex:1;text-align:center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
