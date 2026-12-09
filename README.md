@@ -1,6 +1,6 @@
 # Cinetore
 
-Cinetore is an ASP.NET Core MVC application for browsing and maintaining a movie catalog. The home page and genre page read movie records from SQL Server. You can search by title, filter by genre, view movie details, and edit or delete existing records.
+Cinetore is an ASP.NET Core MVC application for browsing and maintaining a movie catalog. The home page and genre page read movie records from SQL Server. You can search by title, filter by genre, view movie details, and create, edit, or delete records.
 
 ## Features
 
