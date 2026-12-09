@@ -116,6 +116,10 @@ body.light-mode .cinetore-navbar .navbar-toggle .icon-bar {
         display: flex;
         align-items: center;
     }
+
+    .cinetore-navbar > .container .navbar-brand {
+        margin-left: 0;
+    }
 }
 
 /* Global Button System (Identical colors in both Dark and Light Mode) */
