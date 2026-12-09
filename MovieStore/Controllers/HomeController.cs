@@ -1,8 +1,8 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieStore.Data;
 using MovieStore.Models;
-using System.Diagnostics;
 
 namespace MovieStore.Controllers
 {
@@ -15,8 +15,6 @@ namespace MovieStore.Controllers
             _context = context;
         }
 
-        // GET: /
-        // Passes all movies to the home view so the hero + movie grid can render live DB data.
         public async Task<IActionResult> Index(string searchString)
         {
             var movies = from m in _context.Movies select m;
