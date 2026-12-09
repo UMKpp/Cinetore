@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0DEMaCoiGLI=",
+  "dgSpecHash": "EDwtXHEv24s=",
   "success": true,
-  "projectFilePath": "C:\\Documents\\Github\\Cinetore\\MovieStore\\MovieStore.csproj",
+  "projectFilePath": "C:\\Documents\\Github\\Cinetore\\moviestore\\MovieStore.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\upumk\\.nuget\\packages\\azure.core\\1.41.0\\azure.core.1.41.0.nupkg.sha512",
     "C:\\Users\\upumk\\.nuget\\packages\\azure.identity\\1.12.1\\azure.identity.1.12.1.nupkg.sha512",
