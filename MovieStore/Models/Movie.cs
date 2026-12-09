@@ -20,19 +20,14 @@ namespace MovieStore.Models
         [Range(0, 1000)]
         public decimal Price { get; set; }
 
-        /// <summary>URL to the movie poster image (external or relative path).</summary>
         public string? PosterUrl { get; set; }
 
-        /// <summary>Year the movie was released.</summary>
         public int? ReleaseYear { get; set; }
 
-        /// <summary>Director of the movie.</summary>
         public string? Director { get; set; }
 
-        /// <summary>Rating of the movie (e.g. "8.5 / 10").</summary>
         public string? Rating { get; set; }
 
-        /// <summary>JSON serialized cast members list.</summary>
         public string? Cast { get; set; }
 
         [NotMapped]
@@ -40,10 +35,19 @@ namespace MovieStore.Models
         {
             get
             {
-                if (string.IsNullOrWhiteSpace(Cast)) return new List<CastMember>();
+                if (string.IsNullOrWhiteSpace(Cast))
+                {
+                    return new List<CastMember>();
+                }
+
                 try
                 {
-                    return JsonSerializer.Deserialize<List<CastMember>>(Cast, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new List<CastMember>();
+                    var options = new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    };
+
+                    return JsonSerializer.Deserialize<List<CastMember>>(Cast, options) ?? new List<CastMember>();
                 }
                 catch
                 {
@@ -76,21 +80,25 @@ namespace MovieStore.Models
 
         public string GetNormalizedImageName()
         {
-            if (string.IsNullOrWhiteSpace(Name)) return "";
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                return "";
+            }
+
             var normalized = Name.Normalize(System.Text.NormalizationForm.FormD);
             var clean = Regex.Replace(normalized, @"[\u0300-\u036f]", "");
             clean = Regex.Replace(clean.ToLowerInvariant(), @"[^a-z0-9]+", "-").Trim('-');
+
             return clean + ".jpg";
         }
 
         public string GetPhotoUrl()
         {
             var fileName = GetNormalizedImageName();
-            if (AvailableCastImages.Contains(fileName))
-            {
-                return $"/imagesaces/{fileName}";
-            }
-            return "/images/favicon.png";
+
+            return AvailableCastImages.Contains(fileName)
+                ? $"/imagesaces/{fileName}"
+                : "/images/favicon.png";
         }
     }
 }
