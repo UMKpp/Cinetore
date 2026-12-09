@@ -1,6 +1,6 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using MovieStore.Models;
-using System.Text.Json;
 
 namespace MovieStore.Data
 {
@@ -11,10 +11,8 @@ namespace MovieStore.Data
             using var scope = serviceProvider.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<MovieStoreContext>();
 
-            // Ensure database is created and up to date
             context.Database.Migrate();
 
-            // Enrich legacy records if present
             var titanic = context.Movies.FirstOrDefault(m => m.Title == "Titanic");
             if (titanic != null && string.IsNullOrEmpty(titanic.PosterUrl))
             {
@@ -71,7 +69,6 @@ namespace MovieStore.Data
                 }
             }
 
-            // Original 16 Movies from frontend catalog
             var originalCatalog = new List<Movie>
             {
                 new Movie
@@ -370,7 +367,6 @@ namespace MovieStore.Data
                 }
                 else
                 {
-                    // Update any missing fields if already exists
                     if (string.IsNullOrEmpty(existing.PosterUrl)) existing.PosterUrl = movie.PosterUrl;
                     if (!existing.ReleaseYear.HasValue) existing.ReleaseYear = movie.ReleaseYear;
                     if (string.IsNullOrEmpty(existing.Director)) existing.Director = movie.Director;
