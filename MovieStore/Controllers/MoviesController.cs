@@ -14,6 +14,26 @@ public class MoviesController : Controller
         _context = context;
     }
 
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create([Bind("Title,Genre,Description,Price,PosterUrl,ReleaseYear,Director,Rating")] Movie movie)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(movie);
+        }
+
+        _context.Add(movie);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Details), new { id = movie.Id });
+    }
+
     public async Task<IActionResult> Index(string searchString, string genre)
     {
         var movies = from m in _context.Movies
