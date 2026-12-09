@@ -17,13 +17,21 @@ There is no page for adding movies. The "Request a Movie" form only displays a c
 - .NET 8 and ASP.NET Core MVC with Razor views
 - Entity Framework Core 8 with the SQL Server provider
 - SQL Server LocalDB by default
-- JavaScript and CSS; Bootstrap and Font Awesome are loaded from CDNs
+- JavaScript and CSS; Bootstrap 3.4.1, Font Awesome 6.5.2, and jQuery 3.7.1 are loaded from CDNs
+
+## Project layout
+
+- `MovieStore/Controllers` contains the home and movie catalog actions.
+- `MovieStore/Data` contains the Entity Framework context and startup catalog initializer.
+- `MovieStore/Models` contains the movie and cast data models.
+- `MovieStore/Migrations` contains the SQL Server schema migrations.
+- `MovieStore/Views` contains the Razor pages, and `MovieStore/wwwroot` contains the styles, scripts, and images.
 
 ## Prerequisites
 
 - A .NET SDK that supports .NET 8 projects (SDK 8 or later).
 - SQL Server LocalDB on Windows, or a reachable SQL Server instance with a configured connection string.
-- Internet access for the Bootstrap and Font Awesome CDNs and remote poster images.
+- Internet access for the frontend CDNs and remote poster images.
 
 The application targets `net8.0` and enables major-version runtime roll-forward. A compatible .NET runtime must be installed; if .NET 8 is unavailable, the application may run on a newer major runtime.
 
